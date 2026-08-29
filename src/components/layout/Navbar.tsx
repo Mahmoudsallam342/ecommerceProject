@@ -8,7 +8,6 @@ import {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
-  navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import {
   DropdownMenu,
@@ -50,89 +49,126 @@ const links = [
     label: "Brands",
   },
 ];
+
 const Navbar = () => {
   const Pathname = usePathname();
   const { data: session, status } = useSession();
-  console.log(session);
   const { cartDetails } = useCart();
-  // console.log("cartDetails", cartDetails);
 
   return (
-    <section className="py-4">
+    <header className="sticky top-0 z-50 w-full bg-[#fdfdf9]/90 backdrop-blur-md border-b border-[#e8e8e4] transition-all">
       <div className="container mx-auto">
-        <nav className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="text-lg font-semibold tracking-tighter">
-              E-Commerce
+        <nav className="flex h-18 items-center justify-between">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-1 group">
+            <span className="text-xl font-extrabold tracking-tight text-[#2B2B2B]">
+              EXCLUSIVE
             </span>
+            <span className="text-xl font-extrabold text-[#FF9137]">.</span>
           </Link>
+
+          {/* Desktop Nav Links */}
           <NavigationMenu className="hidden lg:block">
-            <NavigationMenuList>
-              {links.map((link, idx) => (
-                <NavigationMenuItem key={idx}>
-                  <NavigationMenuLink
-                    href={link.path}
-                    className={cn(
-                      navigationMenuTriggerStyle(),
-                      Pathname === link.path && "underline"
-                    )}
-                  >
-                    {link.label}
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              ))}
+            <NavigationMenuList className="gap-1">
+              {links.map((link, idx) => {
+                const isActive = Pathname === link.path;
+                return (
+                  <NavigationMenuItem key={idx}>
+                    <NavigationMenuLink
+                      href={link.path}
+                      className={cn(
+                        "px-4 py-2 text-sm font-medium transition-colors rounded-lg",
+                        isActive
+                          ? "text-[#2B2B2B] font-semibold bg-[#FFFC8C]/60"
+                          : "text-[#5F5F5F] hover:text-[#2B2B2B] hover:bg-[#FFFC8C]/30"
+                      )}
+                    >
+                      {link.label}
+                    </NavigationMenuLink>
+                  </NavigationMenuItem>
+                );
+              })}
             </NavigationMenuList>
           </NavigationMenu>
 
-          <div className="hidden items-center gap-4 lg:flex">
+          {/* Desktop Right Actions */}
+          <div className="hidden items-center gap-3 lg:flex">
             {status === "loading" ? (
-              <span>loading...</span>
+              <span className="text-xs text-[#5F5F5F] animate-pulse">
+                Loading...
+              </span>
             ) : status === "unauthenticated" ? (
-              <>
-                <Button variant="outline" asChild>
+              <div className="flex items-center gap-2">
+                <Button variant="ghost" size="sm" asChild>
                   <Link href="/login">Sign in</Link>
                 </Button>
-                <Button asChild>
-                  <Link href="/register">Sign Up</Link>
+                <Button
+                  size="sm"
+                  className="bg-[#FF9137] hover:bg-[#FF9137]/90 text-white"
+                  asChild
+                >
+                  <Link href="/register">Sign up</Link>
                 </Button>
-              </>
+              </div>
             ) : (
-              <div className="flex items-center gap-4">
-                <Link className="relative" href="/wishlist">
+              <div className="flex items-center gap-2">
+                {/* Wishlist Link */}
+                <Link
+                  className="relative p-2 rounded-xl text-[#2B2B2B] hover:text-[#FF9137] hover:bg-[#FFFC8C]/30 transition-colors"
+                  href="/wishlist"
+                  aria-label="Wishlist"
+                >
+                  <Heart className="size-5" />
                   <Badge
-                    className="absolute -top-2 -end-1/2  h-5 min-w-5 rounded-full px-1 font-mono tabular-nums"
-                    variant="destructive"
+                    className="absolute -top-1 -right-1 h-4.5 min-w-4.5 rounded-full px-1 text-[10px] font-bold bg-[#70FFD2] text-[#2B2B2B] ring-2 ring-[#fdfdf9] justify-center"
+                    variant="default"
                   >
                     99
                   </Badge>
-                  <Heart className="size-8" />
                 </Link>
 
-                <Link className="relative" href="/cart">
+                {/* Cart Link */}
+                <Link
+                  className="relative p-2 rounded-xl text-[#2B2B2B] hover:text-[#FF9137] hover:bg-[#FFFC8C]/30 transition-colors"
+                  href="/cart"
+                  aria-label="Shopping Cart"
+                >
+                  <ShoppingCart className="size-5" />
                   {cartDetails && (
                     <Badge
-                      className="absolute -top-2 -end-1/2  h-5 min-w-5 rounded-full px-1 font-mono tabular-nums"
-                      variant="destructive"
+                      className="absolute -top-1 -right-1 h-4.5 min-w-4.5 rounded-full px-1 text-[10px] font-bold bg-[#70FFD2] text-[#2B2B2B] ring-2 ring-[#fdfdf9] justify-center"
+                      variant="default"
                     >
                       {cartDetails?.numOfCartItems}
                     </Badge>
                   )}
-                  <ShoppingCart className="size-8" />
                 </Link>
 
+                {/* User Dropdown */}
                 <DropdownMenu>
-                  <DropdownMenuTrigger>
-                    <User className="size-8" />
+                  <DropdownMenuTrigger asChild>
+                    <button className="p-2 rounded-xl text-[#2B2B2B] hover:text-[#FF9137] hover:bg-[#FFFC8C]/30 transition-colors cursor-pointer outline-none">
+                      <User className="size-5" />
+                    </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent>
-                    <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem>
-                      <Link href="/Profile">Profile</Link>
+                  <DropdownMenuContent
+                    align="end"
+                    className="w-52 rounded-2xl p-2 bg-card border border-[#e8e8e4] shadow-lg"
+                  >
+                    <DropdownMenuLabel className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[#5F5F5F]">
+                      {session?.user?.name || "My Account"}
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator className="my-1 border-[#e8e8e4]" />
+                    <DropdownMenuItem asChild>
+                      <Link
+                        href="/allorders"
+                        className="w-full cursor-pointer px-3 py-2 text-sm rounded-lg hover:bg-[#FFFC8C]/30 font-medium text-[#2B2B2B]"
+                      >
+                        My Orders
+                      </Link>
                     </DropdownMenuItem>
-
                     <DropdownMenuItem
-                      className="cursor-pointer"
+                      className="cursor-pointer px-3 py-2 text-sm rounded-lg text-[#FF9137] hover:bg-[#FFFC8C]/30 font-medium"
                       onClick={() => signOut({ callbackUrl: "/login" })}
                     >
                       Sign Out
@@ -142,102 +178,107 @@ const Navbar = () => {
               </div>
             )}
           </div>
-          <Sheet>
-            <SheetTrigger asChild className="lg:hidden">
-              <Button variant="outline" size="icon">
-                <MenuIcon className="h-4 w-4" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="top" className="max-h-screen overflow-auto">
-              <SheetHeader>
-                <SheetTitle>
-                  <Link href="/" className="flex items-center gap-2">
-                    <span className="text-lg font-semibold tracking-tighter">
-                      Exlusive
-                    </span>
-                  </Link>
-                </SheetTitle>
-              </SheetHeader>
-              <div className="flex flex-col p-4">
-                <div className="flex flex-col gap-6">
-                  {links.map((link, idx) => (
-                    <Link
-                      key={idx}
-                      href={link.path}
-                      className={`font-medium ${
-                        Pathname === link.path ? "underline" : ""
-                      }`}
-                    >
-                      {link.label}
+
+          {/* Mobile Navigation Trigger */}
+          <div className="flex items-center gap-2 lg:hidden">
+            {status === "authenticated" && (
+              <Link
+                className="relative p-2 text-[#2B2B2B]"
+                href="/cart"
+                aria-label="Shopping Cart"
+              >
+                <ShoppingCart className="size-5" />
+                {cartDetails && (
+                  <Badge
+                    className="absolute -top-1 -right-1 h-4 min-w-4 rounded-full px-1 text-[10px] font-bold bg-[#70FFD2] text-[#2B2B2B]"
+                    variant="default"
+                  >
+                    {cartDetails?.numOfCartItems}
+                  </Badge>
+                )}
+              </Link>
+            )}
+
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="icon" className="rounded-xl border-[#e8e8e4]">
+                  <MenuIcon className="h-5 w-5 text-[#2B2B2B]" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent
+                side="top"
+                className="max-h-screen overflow-auto bg-card border-b border-[#e8e8e4] p-6"
+              >
+                <SheetHeader>
+                  <SheetTitle>
+                    <Link href="/" className="flex items-center gap-1">
+                      <span className="text-xl font-bold tracking-tight text-[#2B2B2B]">
+                        EXCLUSIVE
+                      </span>
+                      <span className="text-xl font-bold text-[#FF9137]">.</span>
                     </Link>
-                  ))}
-                </div>
-                <div className="mt-6 flex flex-col gap-4">
-                  {status === "loading" ? (
-                    <span>loading...</span>
-                  ) : status === "unauthenticated" ? (
-                    <>
-                      <Button variant="outline" asChild>
-                        <Link href="/login">Sign in</Link>
-                      </Button>
-                      <Button asChild>
-                        <Link href="/register">Sign Up</Link>
-                      </Button>
-                    </>
-                  ) : (
-                    <>
-                      <div className="flex items-center gap-4">
-                        <Link className="relative" href="/wishlist">
-                          <Badge
-                            className="absolute -top-2 -end-1/2  h-5 min-w-5 rounded-full px-1 font-mono tabular-nums"
-                            variant="destructive"
-                          >
-                            99
-                          </Badge>
-                          <Heart className="size-8" />
-                        </Link>
-
-                        <Link className="relative" href="/cart">
-                          {cartDetails && (
-                            <Badge
-                              className="absolute -top-2 -end-1/2  h-5 min-w-5 rounded-full px-1 font-mono tabular-nums"
-                              variant="destructive"
-                            >
-                              {cartDetails?.numOfCartItems}
-                            </Badge>
+                  </SheetTitle>
+                </SheetHeader>
+                <div className="flex flex-col gap-4 mt-6">
+                  <div className="flex flex-col gap-2">
+                    {links.map((link, idx) => {
+                      const isActive = Pathname === link.path;
+                      return (
+                        <Link
+                          key={idx}
+                          href={link.path}
+                          className={cn(
+                            "px-4 py-2.5 rounded-xl text-sm font-medium transition-colors",
+                            isActive
+                              ? "bg-[#FFFC8C]/60 text-[#2B2B2B] font-semibold"
+                              : "text-[#5F5F5F] hover:bg-[#FFFC8C]/30"
                           )}
-                          <ShoppingCart className="size-8" />
+                        >
+                          {link.label}
                         </Link>
+                      );
+                    })}
+                  </div>
 
-                        <DropdownMenu>
-                          <DropdownMenuTrigger>
-                            <User className="size-8" />
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent>
-                            <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuItem>
-                              <Link href="/Profile">Profile</Link>
-                            </DropdownMenuItem>
-
-                            <DropdownMenuItem
-                              className="cursor-pointer"
-                              onClick={() => signOut({ callbackUrl: "/login" })}
-                            >
-                              Sign Out
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </div>
-                    </>
-                  )}
+                  <div className="pt-4 border-t border-[#e8e8e4] flex flex-col gap-3">
+                    {status === "loading" ? (
+                      <span className="text-xs text-[#5F5F5F]">
+                        Loading...
+                      </span>
+                    ) : status === "unauthenticated" ? (
+                      <>
+                        <Button variant="outline" className="w-full border-[#e8e8e4]" asChild>
+                          <Link href="/login">Sign in</Link>
+                        </Button>
+                        <Button className="w-full bg-[#FF9137] hover:bg-[#FF9137]/90 text-white" asChild>
+                          <Link href="/register">Sign up</Link>
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        <Link
+                          href="/allorders"
+                          className="px-4 py-2.5 rounded-xl text-sm font-medium text-[#2B2B2B] hover:bg-[#FFFC8C]/30"
+                        >
+                          My Orders
+                        </Link>
+                        <Button
+                          variant="outline"
+                          className="w-full text-[#FF9137] border-[#e8e8e4] hover:bg-[#FFFC8C]/30"
+                          onClick={() => signOut({ callbackUrl: "/login" })}
+                        >
+                          Sign Out
+                        </Button>
+                      </>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </SheetContent>
-          </Sheet>
+              </SheetContent>
+            </Sheet>
+          </div>
         </nav>
       </div>
-    </section>
+    </header>
   );
 };
 

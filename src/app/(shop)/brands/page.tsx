@@ -3,16 +3,16 @@ import React from "react";
 import getBrands from "@/services/brands.services";
 import BrandItem from "@/components/brands/brandItem";
 import { IBrand } from "@/interfaces/brand.interface";
-async function ProductsPagge() {
+
+async function BrandsPage() {
   const { data: brands }: { data: IBrand[] } = await getBrands();
-  // console.log(brands);
 
   return (
-    <section className="py-12">
+    <section className="py-12 md:py-16">
       <div className="container">
-        <SectionTitle title={"Our Brands"} subtitle={"Explore Our Brands"} />
+        <SectionTitle title="Brands" subtitle="All Brands" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-15 mb-15">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
           {brands &&
             brands.map((brand) => <BrandItem key={brand._id} brand={brand} />)}
         </div>
@@ -21,4 +21,4 @@ async function ProductsPagge() {
   );
 }
 
-export default ProductsPagge;
+export default BrandsPage;

@@ -8,11 +8,14 @@ function SectionTitle({
   subtitle: string;
 }) {
   return (
-    <div className="sectionTitle mb-15">
-      <h2 className=" font-semibold text-red-500 mb-5 relative ps-9 before:rounded-sm before:content-[''] before:absolute before:top-1/2 before:start-0 before:-translate-y-1/2 before:w-5 before:h-10 before:bg-red-500 ">
-        {title}
+    <div className="sectionTitle mb-10 md:mb-12">
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFC8C]/80 text-[#2B2B2B] text-xs font-semibold tracking-wider uppercase mb-3">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#FF9137] animate-pulse"></span>
+        <span>{title}</span>
+      </div>
+      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#2B2B2B]">
+        {subtitle}
       </h2>
-      <span className="text-4xl font-semibold ">{subtitle}</span>
     </div>
   );
 }

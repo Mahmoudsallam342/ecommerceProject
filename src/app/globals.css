@@ -6,8 +6,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -44,112 +44,122 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --radius: 0.75rem;
+  
+  /* Base Light Neutral */
+  --background: #fdfdf9;
+  --foreground: #2b2b2b;
+  
+  --card: #ffffff;
+  --card-foreground: #2b2b2b;
+  
+  --popover: #ffffff;
+  --popover-foreground: #2b2b2b;
+  
+  /* Primary Accent: Orange #FF9137 */
+  --primary: #FF9137;
+  --primary-foreground: #ffffff;
+  
+  /* Secondary Accent / Soft Highlight: Pale Yellow #FFFC8C & Gold #FFCC4D */
+  --secondary: #f6f6f2;
+  --secondary-foreground: #2b2b2b;
+  
+  --muted: #f6f6f2;
+  --muted-foreground: #5f5f5f;
+  
+  /* Accent: Pale Yellow #FFFC8C tint */
+  --accent: #fffde6;
+  --accent-foreground: #2b2b2b;
+  
+  /* Mint #70FFD2 for badges / highlights */
+  --mint: #70FFD2;
+  --gold: #FFCC4D;
+  --orange: #FF9137;
+  --pale-yellow: #FFFC8C;
+  
+  --destructive: #FF9137;
+  --destructive-foreground: #ffffff;
+  
+  --border: #e8e8e4;
+  --input: #e2e2dc;
+  --ring: #FF9137;
+  
+  --chart-1: #FF9137;
+  --chart-2: #70FFD2;
+  --chart-3: #FFCC4D;
+  --chart-4: #FFFC8C;
+  --chart-5: #2b2b2b;
+  
+  --sidebar: #ffffff;
+  --sidebar-foreground: #2b2b2b;
+  --sidebar-primary: #FF9137;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fffde6;
+  --sidebar-accent-foreground: #2b2b2b;
+  --sidebar-border: #e8e8e4;
+  --sidebar-ring: #FF9137;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #181816;
+  --foreground: #fdfdf9;
+  --card: #20201d;
+  --card-foreground: #fdfdf9;
+  --popover: #20201d;
+  --popover-foreground: #fdfdf9;
+  --primary: #FF9137;
+  --primary-foreground: #ffffff;
+  --secondary: #2b2b28;
+  --secondary-foreground: #fdfdf9;
+  --muted: #2b2b28;
+  --muted-foreground: #a0a09b;
+  --accent: #2e2a1e;
+  --accent-foreground: #FFCC4D;
+  --destructive: #FF9137;
+  --destructive-foreground: #ffffff;
+  --border: #33332f;
+  --input: #3a3a35;
+  --ring: #FF9137;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/40;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground selection:bg-[#FFFC8C] selection:text-[#2B2B2B] antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
-.categoriesSlider .swiper-pagination {
-  @apply static;
-}
+
 .container {
-  @apply mx-auto px-4;
+  @apply mx-auto px-4 sm:px-6 lg:px-8;
   max-width: 1280px;
 }
-.loader {
-  display: inline-block;
-  font-size: 48px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: bold;
-  color: #ff3d00;
-  position: relative;
+
+/* Swiper custom aesthetic */
+.swiper-pagination-bullet {
+  @apply !w-2.5 !h-2.5 !bg-neutral-300 !opacity-100 !transition-all !duration-300 !rounded-full;
 }
-.loader::before {
-  content: "";
-  position: absolute;
-  left: 34px;
-  bottom: 8px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 5px solid #fff;
-  border-bottom-color: #ff3d00;
-  box-sizing: border-box;
-  animation: rotation 0.6s linear infinite;
+.swiper-pagination-bullet-active {
+  @apply !w-7 !bg-[#FF9137] !rounded-full;
 }
 
-@keyframes rotation {
+.categoriesSlider .swiper-pagination {
+  @apply static mt-6;
+}
+
+/* Custom Minimalist Spinner */
+.custom-loader {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid #e8e8e4;
+  border-top-color: #FF9137;
+  animation: spin 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes spin {
   0% {
     transform: rotate(0deg);
   }

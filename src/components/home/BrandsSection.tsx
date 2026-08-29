@@ -1,5 +1,5 @@
 import SectionTitle from "@/shared/SectionTitle";
-import { Separator } from "@radix-ui/react-separator";
+import { Separator } from "@/components/ui/separator";
 import React from "react";
 import { Button } from "../ui/button";
 import Link from "next/link";
@@ -12,14 +12,12 @@ async function BrandsSection() {
     const response = await getBrands(8);
     const brands: IBrand[] = response?.data || [];
 
-    // console.log("brands", brands);
-
     return (
-      <section className="py-12">
+      <section className="py-12 md:py-16">
         <div className="container">
-          <SectionTitle title={"Our Brands"} subtitle={"Explore Our Brands"} />
+          <SectionTitle title="Our Brands" subtitle="Explore Our Brands" />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-15 mb-15">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8 mb-12">
             {brands &&
               brands.length > 0 &&
               brands.map((brand) => (
@@ -29,26 +27,28 @@ async function BrandsSection() {
 
           {brands && brands.length > 0 && (
             <div className="flex justify-center">
-              <Button className="" variant={"destructive"} asChild>
-                <Link href={"/brands"}> View All brands</Link>
+              <Button size="lg" className="rounded-xl px-8" asChild>
+                <Link href="/brands">View All Brands</Link>
               </Button>
             </div>
           )}
 
-          <Separator />
+          <Separator className="mt-16 opacity-60" />
         </div>
       </section>
     );
   } catch (error) {
     console.error("Error fetching brands:", error);
     return (
-      <section className="py-12">
+      <section className="py-12 md:py-16">
         <div className="container">
-          <SectionTitle title={"Our Brands"} subtitle={"Explore Our Brands"} />
-          <p className="text-center text-gray-500">
-            Unable to load brands at the moment.
-          </p>
-          <Separator />
+          <SectionTitle title="Our Brands" subtitle="Explore Our Brands" />
+          <div className="p-8 text-center bg-card rounded-2xl border border-border">
+            <p className="text-sm text-muted-foreground">
+              Unable to load brands at the moment.
+            </p>
+          </div>
+          <Separator className="mt-16 opacity-60" />
         </div>
       </section>
     );

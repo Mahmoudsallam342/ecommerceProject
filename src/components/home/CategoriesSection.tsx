@@ -10,18 +10,16 @@ async function CategoriesSection() {
     const response = await getCategories();
     const categories: ICategory[] = response?.data || [];
 
-    // console.log("categories", categories);
-
     if (!categories || categories.length === 0) {
       return null;
     }
 
     return (
-      <section className="py-12">
+      <section className="py-12 md:py-16">
         <div className="container">
-          <SectionTitle title={"Categories"} subtitle={"Browse By Category"} />
+          <SectionTitle title="Categories" subtitle="Browse By Category" />
           <CategoriesSlider categories={categories} />
-          <Separator />
+          <Separator className="mt-12 opacity-60" />
         </div>
       </section>
     );
